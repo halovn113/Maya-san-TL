@@ -11,22 +11,16 @@ fn is_port_open(port: u16) -> bool {
 }
 
 fn find_backend_main() -> Option<PathBuf> {
-    let mut candidates = Vec::new();
-    if let Ok(cwd) = std::env::current_dir() {
-        candidates.push(cwd.join("backend").join("main.py"));
-        if let Some(parent) = cwd.parent() {
-            candidates.push(parent.join("backend").join("main.py"));
+    let roots = [std::env::current_dir().ok(), std::env::current_exe().ok()];
+    for root in roots.into_iter().flatten() {
+        for ancestor in root.ancestors().take(6) {
+            let candidate = ancestor.join("backend").join("main.py");
+            if candidate.is_file() {
+                return Some(candidate);
+            }
         }
     }
-    if let Ok(exe) = std::env::current_exe() {
-        if let Some(dir) = exe.parent() {
-            candidates.push(dir.join("backend").join("main.py"));
-            candidates.push(dir.join("..").join("backend").join("main.py"));
-            candidates.push(dir.join("..").join("..").join("backend").join("main.py"));
-            candidates.push(dir.join("..").join("..").join("..").join("backend").join("main.py"));
-        }
-    }
-    candidates.into_iter().find(|p| p.is_file())
+    None
 }
 
 fn spawn_backend_if_needed() -> Option<Child> {
