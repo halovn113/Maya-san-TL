@@ -228,3 +228,8 @@ backend/eval/reports/
 # Tauri v2 build artifacts
 frontend/src-tauri/target/
 frontend/src-tauri/gen/
+
+# PyInstaller sidecar build artifacts
+backend/_sidecar_dist/
+backend/_sidecar_build/
+frontend/src-tauri/binaries/

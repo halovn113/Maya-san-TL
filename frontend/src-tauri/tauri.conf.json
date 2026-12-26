@@ -27,6 +27,9 @@
   "bundle": {
     "active": true,
     "targets": "all",
+    "externalBin": [
+      "binaries/maya-san-backend"
+    ],
     "icon": [
       "icons/icon.ico",
       "icons/icon.png"

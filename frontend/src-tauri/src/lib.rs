@@ -23,15 +23,43 @@ fn find_backend_main() -> Option<PathBuf> {
     None
 }
 
+fn find_sidecar_exe() -> Option<PathBuf> {
+    let exe = std::env::current_exe().ok()?;
+    let dir = exe.parent()?;
+    for name in [
+        "maya-san-backend.exe",
+        "maya-san-backend-x86_64-pc-windows-msvc.exe",
+        "maya-san-backend",
+    ] {
+        let candidate = dir.join(name);
+        if candidate.is_file() {
+            return Some(candidate);
+        }
+    }
+    None
+}
+
 fn spawn_backend_if_needed() -> Option<Child> {
     if is_port_open(8000) {
         return None;
     }
-    let main_py = find_backend_main()?;
-    let backend_dir = main_py.parent()?;
 
-    let mut cmd = Command::new("python");
-    cmd.arg("main.py").current_dir(backend_dir);
+    // 1. Prefer bundled standalone PyInstaller sidecar (no Python install needed)
+    let mut cmd = if let Some(sidecar) = find_sidecar_exe() {
+        let mut c = Command::new(&sidecar);
+        if let Some(dir) = sidecar.parent() {
+            c.current_dir(dir);
+        }
+        c
+    } else if let Some(main_py) = find_backend_main() {
+        // 2. Fallback to `python backend/main.py` in dev mode
+        let backend_dir = main_py.parent()?;
+        let mut c = Command::new("python");
+        c.arg("main.py").current_dir(backend_dir);
+        c
+    } else {
+        return None;
+    };
 
     #[cfg(target_os = "windows")]
     {
