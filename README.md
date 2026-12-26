@@ -1,226 +1,139 @@
 # Maya-san TL
 
-> AI-native translation workspace for light novels, web novels, PDFs, subtitles, and game scripts.  
-> **Reads, understands, remembers, and translates — continuously, together with you.**
+> **AI-native desktop translation studio** for light novels, web novels, PDFs, subtitles, game scripts, and screenshots.  
+> **Fast · Affordable · Context-aware · Runs on Tauri v2 (Rust) + React + FastAPI.**
 
-[![Python](https://img.shields.io/badge/Python-3.11%2B-blue)](https://python.org)
-[![FastAPI](https://img.shields.io/badge/FastAPI-0.136-green)](https://fastapi.tiangolo.com)
+🌐 **Documentation / Tài liệu:** **English** · [Tiếng Việt (README.vi.md)](./README.vi.md) · [User Guide (EN)](./Docs/USER_GUIDE.md) · [Hướng dẫn sử dụng (VI)](./Docs/USER_GUIDE.vi.md)
+
+[![Tauri v2](https://img.shields.io/badge/Tauri-v2%20(Rust)-24C8DB)](https://v2.tauri.app)
 [![React](https://img.shields.io/badge/React-18-61DAFB)](https://react.dev)
-[![TypeScript](https://img.shields.io/badge/TypeScript-5.6-3178C6)](https://typescriptlang.org)
-[![Electron](https://img.shields.io/badge/Electron-33-47848F)](https://electronjs.org)
-[![License](https://img.shields.io/badge/License-MIT-yellow)](LICENSE)
+[![FastAPI](https://img.shields.io/badge/FastAPI-Python%203.11%2B-009688)](https://fastapi.tiangolo.com)
+[![UI Languages](https://img.shields.io/badge/UI%20i18n-EN%20%7C%20VI%20%7C%20JA%20%7C%20KO%20%7C%20ZH-orange)](./frontend/src/locales)
+[![License](https://img.shields.io/badge/License-Apache--2.0-yellow)](./LICENSE)
 
 ---
 
-## Philosophy
+## ✨ Why Maya-san TL?
 
-> AI should not only translate.  
-> AI should **read, understand, organize, remember, and continue** together with the user.
+Most AI translators act like a stateless chatbot — forgetting character names, flipping pronouns every chapter, and burning tokens. **Maya-san TL** is built like an editor's studio:
 
-**Maya-san TL** is **not a chatbot**. It is an **AI-native translation workspace** — closer to Obsidian, Cursor, or VSCode than a prompt playground.
+- **Knows your story:** Automatically extracts **characters, glossary, locations, factions, relationships, pronoun matrix, and scene state** (`DirectorDelta`) as you translate.
+- **Fast & low-cost:** Real-world benchmark on a **551-page / 7,312-paragraph novel** (`Old Dragon's Tale`, `deepseek-flash`):
+  - **PDF import:** `1.75 seconds` (skips OCR on native text PDFs; zero-copy file paths on desktop).
+  - **Full book translation:** `379/379` chunks clean (`0` empty, `0` dropped, `0` mask leaks), `264` terms & `61` characters learned, **`~$0.44` actual cost** (with prompt cache + disabled thinking on extraction/humanizer).
+- **3 clean translation modes:**
+  - **Instant (0đ / Free):** Offline MT & VietPhrase dictionary lookup.
+  - **Quick AI:** Fast single-pass LLM translation for drafts, UI strings, and quick snippets.
+  - **Story AI:** Full memory pipeline (Glossary masking `⟦n⟧`, Pronoun Matrix, Scene State Card, Consistency Pass, selective Humanizer).
+- **Translate anything with text:** **20+ import/export formats** — books (`EPUB`, `PDF`, `DOCX`), subtitles (`SRT`, `ASS`, `SSA`, `VTT`), game/code localization (`JSON`, `YAML`, `CSV`, `PO`, `XML`, `INI`, `Ren'Py .rpy`, `XLSX`, `ODS`), docs (`TXT`, `MD`, `HTML`, `RTF`, `PPTX`), plus **Image OCR (`Ctrl+V`)**, **Live Screen OCR Overlay**, and **Video/Audio → SRT (Whisper)**.
+- **Layout-Preserving PDF export:** Rewrites text directly inside original PDF pages while keeping illustrations and page layout intact (551-page illustrated book compresses cleanly to `~11 MB`).
+- **Built-in QA & safety locks:**
+  - Free 0-token QA scanner (untranslated lines, missing placeholders, abnormal length, empty lines).
+  - Word-boundary consistency checks (no false-positive substring re-translations).
+  - Multi-Key Pool round-robin & automatic `429` failover + **HTTP 402** stop & **5-failure circuit breaker**.
+- **Desktop-first polish:**
+  - **Tauri v2 + Rust** native shell (tiny footprint, WebView2, automatic Python backend lifecycle).
+  - Searchable **42-genre tag picker** with custom tags & smart priority (e.g. `["fantasy", "isekai"]` picks `isekai`).
+  - Auto **cover & synopsis extraction** from the first imported file (EPUB / PDF / image / text).
+  - **1-click export** to a default folder & filename (no repetitive Save As dialogs).
+  - **OS Desktop Notifications + Web Audio chimes** (with top-bar mute toggle).
+  - **Per-project & per-file token/cost tracking** (`UsageCostPanel`).
+  - **5 full UI languages** (`en`, `vi`, `ja`, `ko`, `zh` — 933/933 keys each).
 
 ---
 
-## Architecture
+## 🏗️ Architecture
 
+```text
+React 18 + Vite 6 + Tailwind v4 (5 UI locales, Zustand, 0 direct shell imports)
+        │
+        ▼
+frontend/src/adapters/desktop.ts
+  ├── TauriAdapter      (official desktop build — 10 IPC commands + live overlay)
+  ├── ElectronAdapter   (legacy prototype compatibility)
+  └── WebAdapter        (browser fallback)
+        │
+        ▼
+Tauri v2 (Rust shell + WebView2)
+  └── Spawns & cleanly stops Python FastAPI backend (port 8000)
+        ├── KnowledgeCompiler (code-only, token-capped)
+        ├── TranslationLoop   (cache → batch LLM → DirectorDelta → checkpoint)
+        ├── Parsers / Exporters (20+ formats + layout-preserving PDF + OCR + Whisper)
+        └── SQLite (projects/sessions) + per-project JSON knowledge on disk
 ```
-┌─────────────────────────────────────────────────┐
-│                  Desktop Shell                   │
-│         Electron (prototype) → Tauri (prod)      │
-├─────────────────────────────────────────────────┤
-│                  Frontend (React)                │
-│   Service Layer → Desktop Adapter → IPC Bridge   │
-├─────────────────────────────────────────────────┤
-│                Backend (FastAPI)                 │
-│   ┌──────────┐ ┌──────────┐ ┌───────────────┐  │
-│   │ Director │ │Translator│ │  Orchestration │  │
-│   │    AI    │ │    AI    │ │  (Pipeline)    │  │
-│   └──────────┘ └──────────┘ └───────────────┘  │
-│   ┌──────────┐ ┌──────────┐ ┌───────────────┐  │
-│   │  Parser  │ │  Export  │ │    Memory     │  │
-│   │ Pipeline │ │  System  │ │   Manager     │  │
-│   └──────────┘ └──────────┘ └───────────────┘  │
-├─────────────────────────────────────────────────┤
-│              SQLite + File System                │
-│     (projects, sessions, memory, translations)   │
-└─────────────────────────────────────────────────┘
-```
-
-### Two AI Roles
-
-| Role | Responsibility | Examples |
-|------|---------------|----------|
-| **Director AI** | Story context, glossary, characters, summaries, memory, session orchestration | Qwen 2.5 3B/7B, Gemini, GPT |
-| **Translator AI** | Translation only — stateless, context-aware | Hunyuan-MT, Claude, Gemini |
 
 ---
 
-## Features
-
-### Import (8 formats)
-| Format | Type | Description |
-|--------|------|-------------|
-| EPUB | Novel | Chapters, metadata, HTML-to-text |
-| DOCX | Novel | Paragraphs, headings, tables |
-| TXT / MD | Novel | Auto-detect encoding (UTF-8, Shift-JIS, GBK) |
-| SRT | Subtitle | Timestamps, multi-line text |
-| ASS / SSA | Subtitle | Styles, speaker names, override tags |
-| VTT | Subtitle | WebVTT cues, metadata |
-
-### AI Analysis (Director AI)
-- **Glossary extraction** — terms, proper nouns, specialized vocabulary
-- **Character profiling** — names, roles, speech styles, relationships
-- **Story summaries** — chapter → arc → global (3-level hierarchy)
-- **Translation memory** — previously translated sentence pairs
-- **Memory files** auto-generated: `glossary.md`, `characters.md`, `relationship.md`, `summaries.md`, `translation-memory.json`
-
-### Translation Pipeline
-- **Hidden session system** — auto-created, never manually managed
-- **Context rebuilding** — fresh context injected every chunk (no chat history)
-- **Checkpoint/resume** — survive crashes, resume from last saved chunk
-- **Relevant memory injection** — never injects entire project memory; only relevant layers
-
-### Export (7 formats)
-| Format | Modes |
-|--------|-------|
-| EPUB | Bilingual (source + translation) / Translation-only |
-| DOCX | Bilingual (2-column table) / Translation-only |
-| TXT | `[SRC]`/`[TRN]` markers or translation-only |
-| Markdown | Blockquote source + paragraph translation |
-| SRT | Timestamps preserved, text replaced |
-| ASS | Original styles/speakers preserved |
-| VTT | WebVTT cues, dot timestamps |
-
-### AI Providers
-- **Local**: Ollama (any GGUF model)
-- **Cloud**: OpenAI, Claude, Gemini (OpenAI-compatible API)
-
----
-
-## Getting Started
+## 🚀 Quick Start
 
 ### Prerequisites
-
 - **Python 3.11+**
-- **Node.js 18+**
-- **Ollama** (for local AI) — [ollama.com](https://ollama.com)
+- **Node.js 20+** and `npm`
+- **Rust / Cargo** (stable, for Tauri v2 desktop builds)
+- **WebView2 Runtime** (pre-installed on Windows 10/11)
 
-### Install
-
+### 1. Install backend dependencies
 ```bash
-# Clone
-git clone <repo-url>
-cd Maya-chan-translator
-
-# Backend
 cd backend
 pip install -r requirements.txt
+```
 
-# Frontend
-cd ../frontend
+### 2. Install frontend dependencies
+```bash
+cd frontend
 npm install
 ```
 
-### Run (Development)
-
+### 3. Run in desktop dev mode (Tauri v2)
 ```bash
-# Terminal 1 — Backend (port 8000)
+cd frontend
+npm run tauri:dev
+```
+> Tauri automatically starts the FastAPI backend (`backend/main.py`) in the background if port `8000` is not already running, and stops it cleanly when you close the window.
+
+### 4. Build Windows installer (`.msi` / `.exe`)
+```bash
+cd frontend
+npm run tauri:build
+```
+
+### 5. Run tests & checks
+```bash
+# Backend unit tests & offline translation eval
 cd backend
-python main.py
+pytest tests/ -q
+python eval/run_eval.py --offline
 
-# Terminal 2 — Frontend (port 5173)
+# Frontend typecheck, build & UI class check
 cd frontend
-npm run dev
-```
-
-Open **http://localhost:5173** in your browser.
-
-### Run with Electron
-
-```bash
-cd frontend
-npm run electron:dev
-```
-
-### Pull an AI Model
-
-```bash
-# Director AI (small, fast)
-ollama pull qwen2.5:3b
-
-# Translator AI (larger, better translation)
-ollama pull qwen2.5:7b
+npm run build
+npm run check:ui
 ```
 
 ---
 
-## Usage
+## 📂 Project Data Layout
 
-1. **Create a project** — click `+ New Project`, choose name + folder + languages
-2. **Import source files** — EPUB, DOCX, TXT, SRT, ASS, VTT
-3. **Analyze with AI** — click `🧠 Analyze` to extract glossary + characters + summaries
-4. **Translate** — click `🌐 Translate All` to run the full translation pipeline
-5. **Export** — click `📦 Export` and choose format (EPUB, DOCX, SRT, etc.)
+Each translation project stores its own files cleanly on disk:
 
-### Project Structure
-
-```
-MyProject/
-├── source/          ← imported source files + chunk JSON
-├── translated/      ← translated output JSON
-├── memory/          ← AI-generated memory files
-│   ├── glossary.md
-│   ├── characters.md
-│   ├── relationship.md
-│   ├── summaries.md
-│   └── translation-memory.json
-├── sessions/        ← hidden session checkpoints
-├── exports/         ← exported final files
-└── config.json      ← project + AI configuration
+```text
+<your-project>/
+├── config.json          # Project metadata, genres, optional per-project AI override
+├── cover.jpg            # Auto-extracted cover (EPUB/PDF/image) or uploaded
+├── source/              # Imported source files & chunk JSONs
+├── translated/          # Per-file translated outputs
+├── knowledge/           # dictionary, wiki, style, summaries, scene_state, cache
+├── memory/              # Human-readable Markdown memory files
+├── sessions/            # Resumable translation checkpoints
+└── exports/             # Default 1-click export destination
 ```
 
----
-
-## Tech Stack
-
-| Layer | Technology |
-|-------|-----------|
-| Backend | Python 3.11+, FastAPI, asyncio, SQLite, Pydantic |
-| Frontend | React 18, TypeScript, Zustand, TailwindCSS v4 |
-| Desktop | Electron (prototype) → Tauri (production) |
-| AI | Ollama, llama.cpp, OpenAI-compatible APIs |
-| Parsers | ebooklib, python-docx, beautifulsoup4 |
-| Exporters | ebooklib, python-docx |
+Global AI settings live in `backend/data/ai_config.json` and token usage history in `backend/data/usage.jsonl`.
 
 ---
 
-## Development
-
-### Philosophy
-- **Vibe coding** — rapid workflow experimentation prioritized over code perfection
-- **Agentic development** — AI agents for scaffolding, human for architecture
-- **Phase-driven** — 7 phases from infrastructure to polished workspace
-
-### Phase Progress
-
-| # | Phase | Status |
-|---|-------|--------|
-| 1 | Infrastructure | ✅ |
-| 2 | Project System | ✅ |
-| 3 | Import Pipeline | ✅ |
-| 4 | Director AI | ✅ |
-| 5 | Translation Pipeline | ✅ |
-| 6 | Export System | ✅ |
-| 7 | Workspace UI | ✅ |
-
-### Key Design Decisions
-- **Electron is temporary** — frontend is runtime-agnostic; Tauri migration requires only adapter replacement
-- **React UI → Service Layer → Desktop Adapter** — no direct Electron IPC in components
-- **AI models are stateless** — memory lives in Markdown + JSON + SQLite, never in chat history
-- **Context is always rebuilt** — never rely on long-running conversations
-
----
-
-## License
-
-MIT — see [LICENSE](LICENSE)
+## 📖 Documentation
+- [User Guide (English)](./Docs/USER_GUIDE.md)
+- [Hướng dẫn sử dụng (Tiếng Việt)](./Docs/USER_GUIDE.vi.md)
+- [Tauri Migration Plan](./Docs/TAURI_MIGRATION_PLAN.md)
+- [Competitive Roadmap](./Docs/COMPETITIVE_ROADMAP.md)
