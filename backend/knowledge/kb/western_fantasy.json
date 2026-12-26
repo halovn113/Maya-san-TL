@@ -1,0 +1,47 @@
+{
+  "name": "Western Fantasy",
+  "genre_match": ["fantasy", "western", "medieval"],
+  "keywords": ["lord", "lady", "sir", "knight", "king", "queen", "prince", "duke", "baron", "mage", "wizard", "castle", "dragon", "guild", "adventurer", "squire"],
+  "render": {
+    "vi": {
+      "title_conventions": {
+        "description": "In Western fantasy, titles follow Western-Vietnamese conventions",
+        "rules": [
+          "Sir + Name → Ngài + Name (e.g. Sir Lancelot → Ngài Lancelot)",
+          "Lord + Name → Chúa tể + Name or Lord + Name (depending on context)",
+          "Lady + Name → Phu nhân + Name or Lady + Name",
+          "King → Quốc vương / Đức vua",
+          "Queen → Nữ vương / Vương hậu",
+          "Prince → Hoàng tử",
+          "Princess → Công chúa",
+          "Duke → Công tước",
+          "Baron → Nam tước",
+          "Knight → Hiệp sĩ",
+          "Mage/Wizard → Pháp sư",
+          "Guild → Hội / Công hội",
+          "Adventurer → Nhà thám hiểm / Mạo hiểm giả"
+        ]
+      },
+      "pronoun_map": {
+        "royal_self": "trẫm / ta",
+        "noble_self": "ta / tại hạ",
+        "subject_royal": "thần / bề tôi",
+        "knight_lord": "chúa tể / minh chủ"
+      },
+      "common_terms": {
+        "castle": "lâu đài / thành trì",
+        "sword": "kiếm",
+        "magic": "phép thuật / ma thuật",
+        "spell": "pháp thuật / chú ngữ",
+        "dungeon": "hầm ngục / mê cung",
+        "quest": "nhiệm vụ",
+        "adventure": "mạo hiểm",
+        "guild": "công hội",
+        "merchant": "thương nhân",
+        "inn": "quán trọ",
+        "tavern": "tửu quán",
+        "blacksmith": "thợ rèn"
+      }
+    }
+  }
+}

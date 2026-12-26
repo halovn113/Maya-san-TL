@@ -1,0 +1,37 @@
+{
+  "name": "Korean Historical Drama",
+  "genre_match": ["korean", "korean_historical", "sageuk"],
+  "keywords": ["king", "queen", "prince", "princess", "palace", "court", "eunuch", "noble", "yangban", "scholar", "judge", "minister", "concubine", "royal", "dynasty", "joseon"],
+  "render": {
+    "vi": {
+      "title_conventions": {
+        "description": "In Korean historical dramas, titles follow Korean-Vietnamese court conventions",
+        "rules": [
+          "King → đại vương / vương (Joseon kings are 'vương', not 'hoàng đế')",
+          "Queen → vương hậu",
+          "Crown Prince → vương thế tử",
+          "Princess → công chúa",
+          "Eunuch → thái giám / hoạn quan",
+          "Minister → đại thần / quan đại thần",
+          "Noble/Yangban → quý tộc / lưỡng ban",
+          "Scholar → nho sinh / thư sinh",
+          "Royal Inspector → ám hành ngự sử"
+        ]
+      },
+      "pronoun_map": {
+        "king_self": "trẫm / quả nhân",
+        "subject_to_king": "thần / bề tôi",
+        "eunuch_self": "nô tài",
+        "eunuch_to_king": "đại vương / vương thượng",
+        "noble_self": "tiểu nhân / tại hạ"
+      },
+      "common_terms": {
+        "palace": "hoàng cung / vương cung",
+        "court": "triều đình",
+        "decree": "thánh chỉ / vương lệnh",
+        "investigation": "ám tra / điều tra",
+        "faction": "phái / đảng phái"
+      }
+    }
+  }
+}

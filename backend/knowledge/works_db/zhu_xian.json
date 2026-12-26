@@ -1,0 +1,39 @@
+{
+  "id": "zhu_xian",
+  "titles": ["诛仙", "Zhu Xian", "Noble Aspirations", "Tru Tiên"],
+  "type": "novel|drama",
+  "genre": "xianxia",
+  "author": "Xiao Ding",
+  "description": "Xianxia novel about Zhang Xiaofan's journey between orthodox and demonic sects",
+  "origin": "curated",
+  "characters": [
+    {"source": "张小凡", "role": "protagonist", "gender": "male", "description": "Orphan turned cultivator, walks between righteous and demonic paths", "render": {"vi": "Trương Tiểu Phàm", "en": "Zhang Xiaofan"}},
+    {"source": "碧瑶", "role": "love_interest", "gender": "female", "description": "Daughter of the Ghost King, sacrifices herself for Xiaofan", "render": {"vi": "Bích Dao", "en": "Bi Yao"}},
+    {"source": "陆雪琪", "role": "love_interest", "gender": "female", "description": "Tian Yin sect disciple, cold and skilled swordswoman", "render": {"vi": "Lục Tuyết Kỳ", "en": "Lu Xueqi"}},
+    {"source": "林惊羽", "role": "companion", "gender": "male", "description": "Xiaofan's childhood friend, talented cultivator", "render": {"vi": "Lâm Kinh Vũ", "en": "Lin Jingyu"}},
+    {"source": "道玄真人", "role": "sect_leader", "gender": "male", "description": "Leader of Qing Yun sect", "render": {"vi": "Đạo Huyền Chân Nhân", "en": "Reverend Daoxuan"}},
+    {"source": "鬼王", "role": "antagonist", "gender": "male", "description": "Leader of the Ghost sect, Bi Yao's father", "render": {"vi": "Quỉ Vương", "en": "Ghost King"}}
+  ],
+  "glossary": [
+    {"source": "青云门", "category": "faction", "concept": "the orthodox righteous sect", "render": {"vi": "Thanh Vân Môn", "en": "Qing Yun Sect"}},
+    {"source": "天音寺", "category": "faction", "concept": "a major Buddhist righteous sect", "render": {"vi": "Thiên Âm Tự", "en": "Tian Yin Temple"}},
+    {"source": "鬼王宗", "category": "faction", "concept": "the demonic Ghost King sect", "render": {"vi": "Quỉ Vương Tông", "en": "Ghost King Sect"}},
+    {"source": "焚香谷", "category": "faction", "concept": "a demonic-aligned sect", "render": {"vi": "Phần Hương Cốc", "en": "Fenxiang Valley"}},
+    {"source": "合欢派", "category": "faction", "concept": "a demonic-aligned sect", "render": {"vi": "Hợp Hoan Phái", "en": "Hehuan Sect"}},
+    {"source": "御剑", "category": "term", "concept": "the art of flying on / controlling a sword", "render": {"vi": "ngự kiếm", "en": "sword flight"}},
+    {"source": "法宝", "category": "term", "concept": "a magical treasure/artifact", "render": {"vi": "pháp bảo", "en": "magic treasure"}},
+    {"source": "真人", "category": "title", "concept": "honorific for a senior Daoist cultivator", "render": {"vi": "chân nhân", "en": "Reverend"}},
+    {"source": "师兄", "category": "title", "concept": "senior martial brother", "render": {"vi": "sư huynh", "en": "senior brother"}},
+    {"source": "师弟", "category": "title", "concept": "junior martial brother", "render": {"vi": "sư đệ", "en": "junior brother"}},
+    {"source": "掌门", "category": "title", "concept": "the leader/head of a sect", "render": {"vi": "chưởng môn", "en": "sect leader"}}
+  ],
+  "pronoun_rules": {
+    "vi": {
+      "张小凡->teacher": "sư phụ / đệ tử",
+      "teacher->张小凡": "vi sư / ngươi",
+      "same_sect": "sư đệ / sư muội"
+    }
+  },
+  "title_conventions": "surname_title",
+  "notes": "Xianxia with strong wuxia elements. Sect hierarchy and loyalty themes."
+}

@@ -1,0 +1,418 @@
+# Research Note — Hybrid MT + AI Editor Pipeline
+
+## Mục tiêu
+
+Giảm:
+
+* Token Cost
+* Thời gian dịch
+* Hallucination
+* Inconsistency
+
+Trong khi vẫn giữ hoặc tăng:
+
+* Naturalness
+* Literary Quality
+* Glossary Consistency
+
+---
+
+# Hiện trạng (v0.2)
+
+Pipeline hiện tại:
+
+```text
+KnowledgeCompiler
+↓
+Translator LLM
+↓
+Humanizer LLM
+↓
+Consistency Check
+```
+
+LLM phải thực hiện đồng thời:
+
+1. Hiểu ngôn ngữ nguồn
+2. Dịch nghĩa
+3. Chuyển đổi cấu trúc câu
+4. Áp glossary
+5. Áp style guide
+6. Humanize
+
+=> Chi phí token cao.
+
+=> Chất lượng phụ thuộc hoàn toàn vào model.
+
+---
+
+# Ý tưởng mới
+
+Tách Translation thành 2 tầng:
+
+```text
+Source Text
+↓
+Machine Translation Layer
+↓
+Draft Translation
+↓
+AI Editor
+↓
+Final Translation
+```
+
+LLM không còn là Translator.
+
+LLM trở thành:
+
+* Editor
+* Humanizer
+* Literary Polisher
+
+---
+
+# Option A — Current Pipeline
+
+```text
+Source
+↓
+LLM
+↓
+Final
+```
+
+Ưu điểm:
+
+* Đơn giản
+
+Nhược:
+
+* Tốn token
+* Chất lượng phụ thuộc model
+* Thuật ngữ dễ drift
+
+---
+
+# Option B — Machine Translation + AI Editor
+
+```text
+Source
+↓
+MT Engine
+↓
+Draft
+↓
+AI Editor
+↓
+Final
+```
+
+Ví dụ:
+
+Source:
+
+"The cavalry of Twin Wings attacked."
+
+Draft:
+
+"Kỵ binh của Song Dực Bang tấn công."
+
+Editor:
+
+"Đội kỵ binh của Song Dực Bang đồng loạt phát động công kích."
+
+---
+
+# Machine Translation Layer có thể dùng gì?
+
+## Traditional MT
+
+* MarianMT
+* Argos Translate
+* Bergamot
+
+Ưu điểm:
+
+* Offline
+* Nhanh
+* Miễn phí
+
+Nhược:
+
+* Văn cứng
+
+---
+
+## Rule + Glossary MT
+
+Ví dụ:
+
+```json
+{
+  "cavalry": "kỵ binh",
+  "Twin Wings": "Song Dực Bang"
+}
+```
+
+Preprocess:
+
+"The cavalry of Twin Wings attacked."
+
+↓
+
+"The [Kỵ binh] of [Song Dực Bang] attacked."
+
+↓
+
+MT
+
+↓
+
+"Kỵ binh của Song Dực Bang tấn công."
+
+Ưu điểm:
+
+* Consistency cực cao
+
+---
+
+## Existing Translation Memory
+
+Nếu chunk đã từng dịch:
+
+```text
+100% match
+```
+
+↓
+
+Không cần MT
+
+↓
+
+Không cần AI
+
+↓
+
+Lấy trực tiếp từ cache
+
+---
+
+# Option C — Multi-tier Translation
+
+```text
+Source
+↓
+TM Lookup
+↓
+Glossary Injection
+↓
+Machine Translation
+↓
+AI Editor
+↓
+Consistency Pass
+```
+
+Đây là hướng gần với CAT Tool hiện đại.
+
+---
+
+# Vai trò mới của AI
+
+AI không còn dịch.
+
+AI chỉ:
+
+* Humanize
+* Rewrite
+* Improve Flow
+* Improve Dialogue
+* Fix Translationese
+
+Prompt:
+
+"You are an editor, not a translator."
+
+---
+
+# Ưu điểm
+
+## Token giảm
+
+Hiện tại:
+
+```text
+Source
+↓
+Translate
+↓
+Humanize
+```
+
+2 AI Calls
+
+---
+
+Hybrid:
+
+```text
+Source
+↓
+MT
+↓
+Humanize
+```
+
+1 AI Call
+
+---
+
+## Chất lượng ổn định hơn
+
+Glossary được resolve trước.
+
+AI không còn được quyền tự chọn:
+
+* tên nhân vật
+* tổ chức
+* thuật ngữ
+
+---
+
+## Dễ thay model
+
+Model yếu:
+
+* Qwen 3B
+* Gemma 4B
+* Llama 3B
+
+vẫn có thể làm editor khá tốt.
+
+Không cần model mạnh để dịch.
+
+---
+
+# Rủi ro
+
+## Editor bị "neo" vào bản dịch thô
+
+Ví dụ:
+
+Draft:
+
+"Anh ta đánh hắn."
+
+Editor thường chỉ sửa nhẹ:
+
+"Anh ta liền đánh hắn."
+
+Trong khi bản dịch tốt hơn có thể là:
+
+"Hắn vừa xuất hiện đã bị anh ta tung một đòn."
+
+=> AI khó thoát khỏi draft.
+
+---
+
+## MT chất lượng thấp
+
+Nếu MT quá tệ:
+
+Editor sẽ phải sửa rất nhiều.
+
+Lúc đó lợi ích giảm.
+
+---
+
+# Hướng nghiên cứu đề xuất
+
+## Experiment A
+
+Current Pipeline
+
+```text
+Source
+↓
+Translator
+↓
+Humanizer
+```
+
+---
+
+## Experiment B
+
+```text
+Source
+↓
+Glossary
+↓
+MT
+↓
+Humanizer
+```
+
+---
+
+## Experiment C
+
+```text
+Source
+↓
+TM
+↓
+Glossary
+↓
+MT
+↓
+Humanizer
+```
+
+---
+
+So sánh:
+
+* Cost
+* Latency
+* BLEU
+* COMET
+* Human Preference
+
+---
+
+# Nhận định sơ bộ
+
+Nếu mục tiêu:
+
+* Web Novel
+* Light Novel
+* Wuxia
+* Xianxia
+* Visual Novel
+
+thì hướng:
+
+```text
+Translation Memory
++
+Glossary
++
+Machine Translation
++
+AI Editor
+```
+
+có khả năng cho tỷ lệ:
+
+Quality / Cost
+
+tốt hơn đáng kể so với:
+
+```text
+Pure LLM Translation
+```
+
+đặc biệt khi dịch tác phẩm dài hàng nghìn chương.

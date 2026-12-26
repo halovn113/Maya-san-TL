@@ -1,0 +1,49 @@
+{
+  "name": "Chinese Palace / Court Drama",
+  "genre_match": ["chinese_palace", "chinese_historical", "historical"],
+  "keywords": ["eunuch", "chamberlain", "emperor", "empress", "concubine", "minister", "general", "palace", "court", "throne", "dynasty", "imperial", "tribute", "decree", "edict"],
+  "render": {
+    "vi": {
+      "title_conventions": {
+        "description": "In Chinese palace dramas, titles follow the pattern: SURNAME + TITLE in Vietnamese",
+        "rules": [
+          "Eunuch/Chamberlain + Surname → Surname + công công (e.g. Chamberlain Li = Lý công công)",
+          "Minister + Surname → Surname + đại nhân (e.g. Minister Wang = Vương đại nhân)",
+          "General + Surname → Surname + tướng quân (e.g. General Zhao = Triệu tướng quân)",
+          "Emperor → Hoàng thượng / Bệ hạ",
+          "Empress → Hoàng hậu / Nương nương",
+          "Concubine (high rank) → Quý phi / Nương nương",
+          "Concubine (low rank) → Tần / Tiệp dư",
+          "Prince (crown) → Thái tử",
+          "Prince (other) → Vương gia",
+          "Princess → Công chúa",
+          "Royal concubine → Phi tần",
+          "Court lady → Thường tại / Quý nhân"
+        ]
+      },
+      "pronoun_map": {
+        "emperor_to_subject": "trẫm / ta",
+        "subject_to_emperor": "thần / nô tài / bề tôi",
+        "eunuch_self": "nô tài / nô nô",
+        "eunuch_to_emperor": "bệ hạ / hoàng thượng",
+        "concubine_to_emperor": "bệ hạ / hoàng thượng",
+        "concubine_self": "thần thiếp / thiếp",
+        "superior_to_inferior": "ngươi / mi",
+        "inferior_to_superior": "thần / tiểu nhân / nô tài"
+      },
+      "common_terms": {
+        "decree": "thánh chỉ",
+        "edict": "chiếu chỉ",
+        "court session": "thiết triều / thượng triều",
+        "palace": "hoàng cung / cung điện",
+        "throne room": "kim loan điện",
+        "imperial garden": "ngự hoa viên",
+        "eunuch (general)": "thái giám / hoạn quan",
+        "royal guard": "cấm quân / ngự lâm quân",
+        "minister": "đại thần / quan đại thần",
+        "chamberlain": "công công / thái giám",
+        "concubine selection": "tuyển tú / tuyển phi"
+      }
+    }
+  }
+}

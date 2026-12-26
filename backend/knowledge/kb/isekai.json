@@ -1,0 +1,47 @@
+{
+  "name": "Isekai / Reincarnation / Transmigration",
+  "genre_match": ["isekai", "reincarnation", "transmigration", "another_world"],
+  "keywords": ["another world", "reincarnated", "transmigrated", "summoned", "isekai", "game-like", "status window", "skill", "level up", "guild", "adventurer", "demon lord", "hero", "saint", "princess", "noble", "commoner", "reborn"],
+  "render": {
+    "vi": {
+      "title_conventions": {
+        "description": "In isekai, titles mix conventions from the source world and the fantasy world. Detect the fantasy world's culture (European, Chinese, Japanese) and apply the corresponding convention.",
+        "rules": [
+          "If the fantasy world is European-style: Sir/Lord → Ngài + Name, Princess → Công chúa",
+          "If the fantasy world is Chinese-style: apply chinese_palace conventions (công công, đại nhân, bệ hạ)",
+          "If the fantasy world is Japanese-style: apply Japanese conventions (-sama → ngài, sensei → giáo sư/thầy)",
+          "Guild Master → Hội trưởng",
+          "Adventurer → Mạo hiểm giả / Nhà thám hiểm",
+          "Demon Lord → Ma vương",
+          "Hero → Dũng giả / Anh hùng",
+          "Saint/Saintess → Thánh nữ / Thánh nhân",
+          "Noble → Quý tộc",
+          "Commoner → Bình dân"
+        ]
+      },
+      "pronoun_map": {
+        "hero_self": "ta / tôi (depending on formality)",
+        "noble_to_commoner": "ta / ngươi",
+        "commoner_to_noble": "tôi / tiểu nhân",
+        "party_member": "các ngươi / các bạn"
+      },
+      "common_terms": {
+        "guild": "công hội / hội mạo hiểm",
+        "status": "trạng thái / bảng trạng thái",
+        "skill": "kỹ năng",
+        "level up": "lên cấp / thăng cấp",
+        "dungeon": "hầm ngục / mê cung",
+        "quest": "nhiệm vụ",
+        "demon lord": "ma vương",
+        "hero": "dũng giả / anh hùng",
+        "saint": "thánh nữ",
+        "magic": "phép thuật / ma thuật",
+        "mana": "ma lực",
+        "adventurer": "mạo hiểm giả",
+        "village": "làng / thôn",
+        "kingdom": "vương quốc",
+        "empire": "đế quốc"
+      }
+    }
+  }
+}

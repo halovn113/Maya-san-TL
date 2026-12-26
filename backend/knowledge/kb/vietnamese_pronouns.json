@@ -1,0 +1,31 @@
+{
+  "name": "Vietnamese Pronouns and Kinship",
+  "genre_match": ["_universal_vietnamese"],
+  "keywords": [],
+  "applies_to_target_lang": ["vi"],
+  "render": {
+    "vi": {
+      "pronoun_rules": {
+        "description": "Vietnamese pronoun system based on social hierarchy and relationships",
+        "hierarchy": [
+          "Emperor → Subject: trẫm, ta, quả nhân",
+          "Subject → Emperor: thần, nô tài, bề tôi",
+          "Elder → Younger: ta, lão phu + tên/em",
+          "Younger → Elder: em, đệ, tiểu đệ + danh xưng",
+          "Between peers (formal): tôi - bạn/ông/bà",
+          "Between peers (informal): tao - mày",
+          "Romantic male → female: anh - em",
+          "Romantic female → male: em - anh",
+          "Older sibling → Younger: anh/chị - em",
+          "Younger → Older sibling: em - anh/chị",
+          "Teacher → Student: thầy/vi sư - đệ tử",
+          "Student → Teacher: đệ tử - sư phụ/thầy"
+        ],
+        "forbidden_vietnamese": [
+          "bạn (too generic, prefer specific pronouns from context)",
+          "tôi (too formal, prefer role-based pronouns)"
+        ]
+      }
+    }
+  }
+}

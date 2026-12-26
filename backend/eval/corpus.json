@@ -1,0 +1,286 @@
+[
+  {
+    "id": "single_item_basic",
+    "source_lang": "en",
+    "target_lang": "vi",
+    "genre": "western_fantasy",
+    "content_type": "novel",
+    "items": [
+      {
+        "i": 0,
+        "text": "Hello world."
+      }
+    ],
+    "locked_terms": {},
+    "offline_responses": [
+      "[{\"i\": 0, \"translation\": \"Xin chào thế giới.\"}]"
+    ],
+    "checks": {
+      "line_count_match": true,
+      "no_placeholders": true
+    }
+  },
+  {
+    "id": "dialogue_with_locked_name",
+    "source_lang": "en",
+    "target_lang": "vi",
+    "genre": "western_fantasy",
+    "content_type": "novel",
+    "items": [
+      {
+        "i": 0,
+        "text": "\"Hello,\" said John."
+      },
+      {
+        "i": 1,
+        "text": "\"Where are you going?\" Alice asked."
+      },
+      {
+        "i": 2,
+        "text": "\"To the market,\" John replied."
+      },
+      {
+        "i": 3,
+        "text": "\"I will come with you,\" she said."
+      }
+    ],
+    "locked_terms": {
+      "John": "John"
+    },
+    "offline_responses": [
+      "[{\"i\": 0, \"translation\": \"⟦0⟧ nói, \\\"Chào.\\\"\"}, {\"i\": 1, \"translation\": \"\\\"Cậu đi đâu thế?\\\" Alice hỏi.\"}, {\"i\": 2, \"translation\": \"\\\"Tới chợ,\\\" ⟦0⟧ đáp.\"}, {\"i\": 3, \"translation\": \"\\\"Tôi sẽ đi với cậu,\\\" cô ấy nói.\"}]"
+    ],
+    "checks": {
+      "line_count_match": true,
+      "no_placeholders": true,
+      "locked_terms": [
+        "John"
+      ],
+      "has_quotes_in_items": [
+        0,
+        1,
+        2,
+        3
+      ]
+    }
+  },
+  {
+    "id": "multi_chunk_prev_lines",
+    "source_lang": "en",
+    "target_lang": "vi",
+    "genre": "western_fantasy",
+    "content_type": "novel",
+    "chunks": [
+      {
+        "id": "A",
+        "items": [
+          {
+            "i": 0,
+            "text": "The sun rose over the valley."
+          },
+          {
+            "i": 1,
+            "text": "Birds sang in the trees."
+          }
+        ],
+        "text": "The sun rose over the valley. Birds sang in the trees."
+      },
+      {
+        "id": "B",
+        "items": [
+          {
+            "i": 0,
+            "text": "A gentle breeze stirred the leaves."
+          },
+          {
+            "i": 1,
+            "text": "The village below began to stir."
+          }
+        ],
+        "text": "A gentle breeze stirred the leaves. The village below began to stir."
+      }
+    ],
+    "items": [
+      {
+        "i": 0,
+        "text": "The sun rose over the valley."
+      },
+      {
+        "i": 1,
+        "text": "Birds sang in the trees."
+      },
+      {
+        "i": 2,
+        "text": "A gentle breeze stirred the leaves."
+      },
+      {
+        "i": 3,
+        "text": "The village below began to stir."
+      }
+    ],
+    "locked_terms": {},
+    "offline_responses": [
+      "[{\"i\": 0, \"translation\": \"Mặt trời mọc trên thung lũng.\"}, {\"i\": 1, \"translation\": \"Chim hót trên cành cây.\"}]",
+      "[{\"i\": 0, \"translation\": \"Một làn gió nhẹ lay động tán lá.\"}, {\"i\": 1, \"translation\": \"Ngôi làng bên dưới bắt đầu thức giấc.\"}]"
+    ],
+    "checks": {
+      "line_count_match": true,
+      "no_placeholders": true,
+      "prev_lines_in_chunk_b": true
+    }
+  },
+  {
+    "id": "subtitle_format",
+    "source_lang": "en",
+    "target_lang": "vi",
+    "genre": "western_fantasy",
+    "content_type": "subtitle",
+    "items": [
+      {
+        "i": 0,
+        "text": "I can't believe it."
+      },
+      {
+        "i": 1,
+        "text": "Neither could I."
+      },
+      {
+        "i": 2,
+        "text": "But here we are."
+      }
+    ],
+    "locked_terms": {},
+    "offline_responses": [
+      "[{\"i\": 0, \"translation\": \"Tôi không thể tin được.\"}, {\"i\": 1, \"translation\": \"Tôi cũng vậy.\"}, {\"i\": 2, \"translation\": \"Nhưng chúng ta ở đây.\"}]"
+    ],
+    "checks": {
+      "line_count_match": true,
+      "no_placeholders": true
+    }
+  },
+  {
+    "id": "no_quotes",
+    "source_lang": "en",
+    "target_lang": "vi",
+    "genre": "western_fantasy",
+    "content_type": "novel",
+    "items": [
+      {
+        "i": 0,
+        "text": "The castle loomed ahead."
+      },
+      {
+        "i": 1,
+        "text": "Its towers scraped the sky."
+      }
+    ],
+    "locked_terms": {},
+    "offline_responses": [
+      "[{\"i\": 0, \"translation\": \"Tòa lâu đài hiện ra trước mắt.\"}, {\"i\": 1, \"translation\": \"Những ngọn tháp của nó chạm tới bầu trời.\"}]"
+    ],
+    "checks": {
+      "line_count_match": true,
+      "no_placeholders": true,
+      "has_quotes_in_items": []
+    }
+  },
+  {
+    "id": "fallback_path",
+    "source_lang": "en",
+    "target_lang": "vi",
+    "genre": "western_fantasy",
+    "content_type": "novel",
+    "items": [
+      {
+        "i": 0,
+        "text": "First item."
+      },
+      {
+        "i": 1,
+        "text": "Second item."
+      },
+      {
+        "i": 2,
+        "text": "Third item."
+      },
+      {
+        "i": 3,
+        "text": "Fourth item."
+      }
+    ],
+    "locked_terms": {},
+    "offline_responses": [
+      "[{\"i\": 0, \"translation\": \"Mot minh\"}]",
+      "Mục đầu tiên.",
+      "Mục thứ hai.",
+      "Mục thứ ba.",
+      "Mục thứ tư."
+    ],
+    "checks": {
+      "line_count_match": true,
+      "no_placeholders": true,
+      "translations_not_errors": true
+    }
+  },
+  {
+    "id": "multiple_locked_terms",
+    "source_lang": "en",
+    "target_lang": "vi",
+    "genre": "western_fantasy",
+    "content_type": "novel",
+    "items": [
+      {
+        "i": 0,
+        "text": "John and Alice walked together."
+      },
+      {
+        "i": 1,
+        "text": "John said, \"Look over there, Alice.\""
+      },
+      {
+        "i": 2,
+        "text": "Alice nodded."
+      }
+    ],
+    "locked_terms": {
+      "John": "John",
+      "Alice": "Alice"
+    },
+    "offline_responses": [
+      "[{\"i\": 0, \"translation\": \"⟦1⟧ và ⟦0⟧ cùng bước đi.\"}, {\"i\": 1, \"translation\": \"⟦1⟧ nói, \\\"Nhìn kia, ⟦0⟧.\\\"\"}, {\"i\": 2, \"translation\": \"⟦0⟧ gật đầu.\"}]"
+    ],
+    "checks": {
+      "line_count_match": true,
+      "no_placeholders": true,
+      "locked_terms": [
+        "John",
+        "Alice"
+      ]
+    }
+  },
+  {
+    "id": "empty_wiki",
+    "source_lang": "en",
+    "target_lang": "vi",
+    "genre": "western_fantasy",
+    "content_type": "novel",
+    "items": [
+      {
+        "i": 0,
+        "text": "It was a dark and stormy night."
+      },
+      {
+        "i": 1,
+        "text": "The rain fell in sheets."
+      }
+    ],
+    "locked_terms": {},
+    "offline_responses": [
+      "[{\"i\": 0, \"translation\": \"Đó là một đêm tối và bão táp.\"}, {\"i\": 1, \"translation\": \"Mưa đổ xuống như trút nước.\"}]"
+    ],
+    "checks": {
+      "line_count_match": true,
+      "no_placeholders": true
+    }
+  }
+]

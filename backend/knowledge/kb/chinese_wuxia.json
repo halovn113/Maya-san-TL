@@ -1,0 +1,49 @@
+{
+  "name": "Chinese Wuxia / Xianxia",
+  "genre_match": ["wuxia", "xianxia", "martial_arts"],
+  "keywords": ["master", "sect", "disciple", "cultivation", "martial arts", "inner energy", "qi", "senior brother", "junior sister", "sword", "pavilion", "peak", "valley", "clan", "technique", "meridian"],
+  "render": {
+    "vi": {
+      "title_conventions": {
+        "description": "In wuxia/xianxia, titles follow martial arts hierarchy conventions",
+        "rules": [
+          "Master/Teacher → sư phụ / sư tôn",
+          "Senior martial brother → sư huynh",
+          "Senior martial sister → sư tỷ",
+          "Junior martial brother → sư đệ",
+          "Junior martial sister → sư muội",
+          "Sect Leader → chưởng môn / chưởng môn nhân",
+          "Elder → trưởng lão",
+          "Ancestor/Forebear → tiền bối / tiền nhân",
+          "Disciple (general) → đệ tử / môn hạ",
+          "Personal disciple → thân truyền đệ tử",
+          "Sect → môn phái / tông môn",
+          "Clan → thế gia / gia tộc"
+        ]
+      },
+      "pronoun_map": {
+        "master_to_disciple": "vi sư / ta",
+        "disciple_to_master": "sư phụ / đệ tử",
+        "senior_to_junior": "sư huynh / ta",
+        "junior_to_senior": "sư huynh / sư tỷ",
+        "elder_to_junior": "lão phu / tiền bối",
+        "same_sect": "sư đệ / sư muội / đồng môn"
+      },
+      "common_terms": {
+        "martial arts": "võ thuật / võ công",
+        "inner energy": "nội lực / chân khí",
+        "cultivation": "tu luyện / tu hành",
+        "technique": "tâm pháp / công pháp",
+        "sword technique": "kiếm pháp / kiếm thuật",
+        "meridian": "kinh mạch",
+        "breakthrough": "đột phá",
+        "realm/level": "cảnh giới / tu vi",
+        "spiritual root": "linh căn",
+        "flying sword": "phi kiếm",
+        "pill/elixir": "đan dược / linh đan",
+        "treasure": "pháp bảo / bảo vật",
+        "secret realm": "bí cảnh / mật cảnh"
+      }
+    }
+  }
+}

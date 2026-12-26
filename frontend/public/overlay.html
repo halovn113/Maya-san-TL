@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <title>Maya-san Live OCR Overlay</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%; height: 100%;
+      background: transparent;
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      color: #f8fafc;
+      overflow: hidden;
+      user-select: none;
+    }
+    .shell {
+      width: 100%; height: 100%;
+      display: flex; flex-direction: column;
+      border: 2px dashed rgba(168, 85, 247, 0.85);
+      border-radius: 10px;
+      background: rgba(15, 14, 23, 0.14);
+    }
+    .bar {
+      -webkit-app-region: drag;
+      display: flex; align-items: center; gap: 6px;
+      padding: 5px 8px;
+      background: rgba(20, 18, 30, 0.92);
+      border-bottom: 1px solid rgba(168, 85, 247, 0.35);
+      font-size: 11px;
+    }
+    .bar button, .bar select {
+      -webkit-app-region: no-drag;
+      background: rgba(255,255,255,0.1);
+      color: #f8fafc;
+      border: 1px solid rgba(255,255,255,0.18);
+      border-radius: 5px;
+      padding: 2px 7px;
+      font-size: 11px;
+      cursor: pointer;
+    }
+    .bar button.active { background: #9333ea; border-color: #a855f7; }
+    .bar .title { font-weight: 600; color: #e9d5ff; margin-right: auto; }
+    .capture-zone {
+      flex: 1;
+      display: flex; align-items: flex-end; justify-content: center;
+      padding: 8px;
+    }
+    .subtitle {
+      width: 100%;
+      background: rgba(12, 10, 20, 0.86);
+      border: 1px solid rgba(168, 85, 247, 0.45);
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 14px;
+      line-height: 1.45;
+      text-align: center;
+      text-shadow: 0 1px 2px rgba(0,0,0,0.8);
+      user-select: text;
+    }
+    .subtitle.hidden { opacity: 0; }
+    .meta { font-size: 10px; color: #cbd5e1; margin-top: 3px; }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <div class="bar">
+      <span class="title">Maya-san Live OCR</span>
+      <select id="mode">
+        <option value="instant">Instant (0đ)</option>
+        <option value="fast">Quick AI</option>
+      </select>
+      <select id="lang">
+        <option value="vi">VI</option>
+        <option value="en">EN</option>
+      </select>
+      <button id="captureBtn">Quét ngay</button>
+      <button id="autoBtn">Auto 2s</button>
+      <button id="closeBtn">✕</button>
+    </div>
+    <div class="capture-zone" id="zone">
+      <div class="subtitle" id="subBox">
+        <div id="subText">Đặt khung tím này lên hộp thoại game, rồi bấm "Quét ngay" hoặc bật "Auto 2s"~</div>
+        <div class="meta" id="subMeta"></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    const API = 'http://localhost:8000/api/ocr/screen-region';
+    const subBox = document.getElementById('subBox');
+    const subText = document.getElementById('subText');
+    const subMeta = document.getElementById('subMeta');
+    const modeEl = document.getElementById('mode');
+    const langEl = document.getElementById('lang');
+    const autoBtn = document.getElementById('autoBtn');
+    let timer = null;
+    let busy = false;
+    let lastRaw = '';
+
+    async function captureOnce(force = false) {
+      if (busy) return;
+      busy = true;
+      try {
+        const dpr = window.devicePixelRatio || 1;
+        const barH = document.querySelector('.bar').offsetHeight;
+        const x = Math.round(window.screenX * dpr);
+        const y = Math.round((window.screenY + barH) * dpr);
+        const width = Math.round(window.innerWidth * dpr);
+        const height = Math.round(Math.max(40, (window.innerHeight - barH - 64)) * dpr);
+        subBox.classList.add('hidden');
+        await new Promise(r => setTimeout(r, 60));
+        const res = await fetch(API, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            x, y, width, height,
+            translate: true,
+            mode: modeEl.value,
+            target_lang: langEl.value,
+          }),
+        });
+        subBox.classList.remove('hidden');
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const data = await res.json();
+        const raw = (data.text || '').trim();
+        if (!raw) {
+          if (force) subMeta.textContent = 'Không thấy chữ trong vùng quét (' + (data.ocr_engine || 'ocr') + ')';
+          return;
+        }
+        if (!force && raw === lastRaw) return;
+        lastRaw = raw;
+        subText.textContent = data.translation || raw;
+        subMeta.textContent = `${data.ocr_engine} → ${data.translate_backend || 'raw'} · ${data.latency_ms}ms`;
+      } catch (err) {
+        subBox.classList.remove('hidden');
+        subMeta.textContent = 'Lỗi: ' + (err.message || err);
+      } finally {
+        busy = false;
+      }
+    }
+
+    document.getElementById('captureBtn').onclick = () => captureOnce(true);
+    autoBtn.onclick = () => {
+      if (timer) {
+        clearInterval(timer);
+        timer = null;
+        autoBtn.classList.remove('active');
+      } else {
+        autoBtn.classList.add('active');
+        captureOnce(true);
+        timer = setInterval(() => captureOnce(false), 2000);
+      }
+    };
+    document.getElementById('closeBtn').onclick = () => window.close();
+  </script>
+</body>
+</html>

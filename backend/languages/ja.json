@@ -1,0 +1,8 @@
+{
+  "code": "ja",
+  "name": "Japanese",
+  "native_name": "日本語",
+  "direction": "ltr",
+  "honorific_rule": "preserve",
+  "name_rule": "family_first"
+}

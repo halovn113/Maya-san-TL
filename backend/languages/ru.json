@@ -1,0 +1,8 @@
+{
+  "code": "ru",
+  "name": "Russian",
+  "native_name": "Русский",
+  "direction": "ltr",
+  "honorific_rule": "adapt",
+  "name_rule": "given_first"
+}

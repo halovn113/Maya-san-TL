@@ -1,0 +1,31 @@
+{
+  "name": "Subtitle / Drama / Film",
+  "genre_match": ["subtitle", "drama", "film", "movie", "tv_series"],
+  "keywords": [],
+  "applies_to_content_type": ["subtitle"],
+  "render": {
+    "vi": {
+      "title_conventions": {
+        "description": "For subtitles (SRT/ASS/VTT) and TV dramas, follow the source culture's conventions. Detect the source language/culture and apply the matching KB.",
+        "rules": [
+          "Detect source culture (Chinese, Korean, Japanese, Western) and apply the matching title convention",
+          "For Chinese dramas: apply chinese_palace or chinese_wuxia rules",
+          "For Korean dramas: apply korean_historical rules",
+          "For Japanese anime/drama: apply japanese rules",
+          "For Western shows: apply western_fantasy or modern rules",
+          "Keep translations concise for subtitle readability",
+          "Avoid long parenthetical explanations in subtitles"
+        ]
+      },
+      "pronoun_map": {},
+      "common_terms": {},
+      "subtitle_rules": {
+        "max_chars_per_line": 42,
+        "max_lines": 2,
+        "reading_speed": "150-200 characters per minute for Vietnamese",
+        "conciseness": "Prefer shorter translations. If two options exist, choose the one with fewer characters.",
+        "context_note": "Subtitles should be self-contained. Each line must be understandable without hearing the audio."
+      }
+    }
+  }
+}

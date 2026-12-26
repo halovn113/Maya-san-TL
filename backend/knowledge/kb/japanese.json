@@ -1,0 +1,42 @@
+{
+  "name": "Japanese Setting",
+  "genre_match": ["japanese", "isekai"],
+  "keywords": ["sensei", "sama", "kun", "chan", "san", "senpai", "kouhai", "shogun", "samurai", "ronin", "ninja", "shrine", "temple", "dojo", "katana", "daimyo", "clan"],
+  "render": {
+    "vi": {
+      "title_conventions": {
+        "description": "In Japanese settings, preserve Japanese honorifics or use Vietnamese equivalents",
+        "rules": [
+          "-san → ngài / ông / bà (context-dependent)",
+          "-sama → ngài (respectful)",
+          "-sensei → giáo sư / thầy (or keep 'sensei')",
+          "-senpai → tiền bối / sư huynh",
+          "-kouhai → hậu bối / sư đệ",
+          "-kun → bạn (informal, usually male)",
+          "-chan → bạn thân (intimate)",
+          "Shogun → chinh di đại tướng quân",
+          "Daimyo → đại danh / lãnh chúa",
+          "Samurai → samurai / võ sĩ",
+          "Emperor → thiên hoàng",
+          "Princess → công chúa"
+        ]
+      },
+      "pronoun_map": {
+        "formal_male_self": "tôi / ta",
+        "formal_female_self": "tôi / thiếp",
+        "informal_male_self": "tao / ta",
+        "informal_female_self": "tao / tớ",
+        "respectful_to_superior": "ngài / ân nhân"
+      },
+      "common_terms": {
+        "shrine": "thần xã / đền",
+        "temple": "tự viện / chùa",
+        "dojo": "đạo tràng / võ đường",
+        "katana": "katana / đao",
+        "ninja": "ninja / nhẫn giả",
+        "onigiri": "cơm nắm",
+        "kimono": "kimono / hòa phục"
+      }
+    }
+  }
+}

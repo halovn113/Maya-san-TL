@@ -1,0 +1,48 @@
+{
+  "id": "qing_yu_nian",
+  "titles": ["庆余年", "Joy of Life", "Qing Yu Nian", "Khánh Dư Niên"],
+  "type": "novel|drama",
+  "genre": "chinese_palace",
+  "author": "Mao Ni",
+  "description": "Chinese palace/political drama about Fan Xian's journey through court intrigue in the Qing Kingdom",
+  "origin": "curated",
+  "characters": [
+    {"source": "范闲", "role": "protagonist", "gender": "male", "description": "Reincarnated noble with modern knowledge", "render": {"vi": "Phạm Nhàn", "en": "Fan Xian"}},
+    {"source": "庆帝", "role": "emperor", "gender": "male", "description": "The Emperor, calculating and ruthless", "render": {"vi": "Khánh Đế", "en": "Emperor Qing"}},
+    {"source": "陈萍萍", "role": "eunuch_chief", "gender": "male", "description": "Chief of the Overwatch Council, Fan Xian's guardian", "render": {"vi": "Trần Bình Bình", "en": "Chen Pingping"}},
+    {"source": "林婉儿", "role": "love_interest", "gender": "female", "description": "Fan Xian's betrothed", "render": {"vi": "Lâm Uyển Nhi", "en": "Lin Wan'er"}},
+    {"source": "五竹", "role": "bodyguard", "gender": "male", "description": "Blindfolded warrior, Fan Xian's protector", "render": {"vi": "Ngũ Trúc", "en": "Wu Zhu"}},
+    {"source": "王启年", "role": "companion", "gender": "male", "description": "Fan Xian's loyal servant and spy", "render": {"vi": "Vương Khởi Niên", "en": "Wang Qinian"}},
+    {"source": "海棠朵朵", "role": "ally", "gender": "female", "description": "Northern Qi princess and warrior", "render": {"vi": "Hải Đường Đóa Đóa", "en": "Haitang Duoduo"}},
+    {"source": "长公主", "role": "antagonist", "gender": "female", "description": "The Eldest Princess, ambitious plotter", "render": {"vi": "Trưởng Công Chúa", "en": "Eldest Princess"}},
+    {"source": "太子", "role": "prince", "gender": "male", "description": "Crown Prince", "render": {"vi": "Thái Tử", "en": "Crown Prince"}},
+    {"source": "二皇子", "role": "prince", "gender": "male", "description": "Second Prince", "render": {"vi": "Nhị Hoàng Tử", "en": "Second Prince"}}
+  ],
+  "glossary": [
+    {"source": "监察院", "category": "faction", "concept": "the state intelligence/surveillance agency", "render": {"vi": "Viện Giám Sát", "en": "Overwatch Council"}},
+    {"source": "鉴查院", "category": "faction", "concept": "variant writing of 监察院, the same intelligence agency", "render": {"vi": "Viện Giám Sát", "en": "Overwatch Council"}},
+    {"source": "内库", "category": "place", "concept": "the imperial treasury Fan Xian manages", "render": {"vi": "Nội Khố", "en": "Inner Treasury"}},
+    {"source": "庆国", "category": "place", "concept": "the Qing Kingdom, the story's main state", "render": {"vi": "Khánh Quốc", "en": "Qing Kingdom"}},
+    {"source": "北齐", "category": "place", "concept": "the rival northern state", "render": {"vi": "Bắc Tề", "en": "Northern Qi"}},
+    {"source": "东夷城", "category": "place", "concept": "an independent city-state", "render": {"vi": "Đông Di Thành", "en": "Dongyi City"}},
+    {"source": "大宗师", "category": "title", "concept": "a grandmaster, the highest tier of martial expert", "render": {"vi": "Đại Tông Sư", "en": "Grand Master"}},
+    {"source": "提司", "category": "title", "concept": "a commissioner rank within the Overwatch Council", "render": {"vi": "Đề Ty", "en": "Commissioner"}},
+    {"source": "公公", "category": "title", "concept": "respectful address for a senior eunuch; render as surname + công công, not literally 'eunuch'", "render": {"vi": "công công", "en": "Eunuch"}},
+    {"source": "大人", "category": "title", "concept": "respectful address for an official/superior", "render": {"vi": "đại nhân", "en": "my lord"}},
+    {"source": "殿下", "category": "title", "concept": "address for a prince/princess (royal highness)", "render": {"vi": "điện hạ", "en": "Your Highness"}},
+    {"source": "陛下", "category": "title", "concept": "address for the emperor (your majesty)", "render": {"vi": "bệ hạ", "en": "Your Majesty"}},
+    {"source": "小姐", "category": "title", "concept": "address for a young lady of status", "render": {"vi": "tiểu thư", "en": "young lady"}},
+    {"source": "少爷", "category": "title", "concept": "address for a young master of a household", "render": {"vi": "thiếu gia", "en": "young master"}}
+  ],
+  "pronoun_rules": {
+    "vi": {
+      "范闲->emperor": "thần/tiểu nhân",
+      "范闲->peers": "tôi/anh",
+      "emperor->subjects": "trẫm",
+      "陈萍萍->emperor": "nô tài/bệ hạ",
+      "陈萍萍_self": "nô tài"
+    }
+  },
+  "title_conventions": "surname_title",
+  "notes": "Eunuchs are called 公公 (công công), not by their title literally. Court rank system is important."
+}

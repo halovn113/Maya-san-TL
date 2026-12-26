@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <defs>
+    <linearGradient id="m-bg" x1="0" y1="0" x2="128" y2="128" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F7F1FA"/>
+      <stop offset="100%" stop-color="#E7D9F2"/>
+    </linearGradient>
+    <linearGradient id="m-hair" x1="64" y1="12" x2="64" y2="112" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#8B3A8F"/>
+      <stop offset="55%" stop-color="#5B246D"/>
+      <stop offset="100%" stop-color="#3B154A"/>
+    </linearGradient>
+    <linearGradient id="m-ribbon" x1="20" y1="30" x2="108" y2="70" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#343A7A"/>
+      <stop offset="100%" stop-color="#1E2252"/>
+    </linearGradient>
+    <linearGradient id="m-eye" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#4A1D66"/>
+      <stop offset="60%" stop-color="#8A4FBF"/>
+      <stop offset="100%" stop-color="#D2B4F5"/>
+    </linearGradient>
+    <clipPath id="m-clip">
+      <rect width="128" height="128" rx="28"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#m-clip)">
+    <rect width="128" height="128" fill="url(#m-bg)"/>
+    <!-- Back navy ribbon with lace trim -->
+    <path d="M22 46 L48 52 L34 74 L12 66 Z" fill="url(#m-ribbon)"/>
+    <path d="M106 46 L80 52 L94 74 L116 66 Z" fill="url(#m-ribbon)"/>
+    <path d="M15 63 L33 70 M113 63 L95 70" stroke="#EDE7FA" stroke-width="2" stroke-dasharray="3 3" stroke-linecap="round"/>
+    <!-- Back long purple hair -->
+    <path d="M28 52 C22 76 22 104 28 124 H100 C106 104 106 76 100 52 Z" fill="url(#m-hair)"/>
+    <!-- Uniform shoulders (camel cardigan + white collar + emerald ribbon) -->
+    <path d="M30 128 C32 104 44 96 64 96 C84 96 96 104 98 128 Z" fill="#E3C391" stroke="#B68F56" stroke-width="1.5"/>
+    <path d="M51 96 L64 114 L77 96 Z" fill="#FFFFFF"/>
+    <path d="M56 104 L64 108 L72 104 L70 112 L64 109 L58 112 Z" fill="#2A7B68"/>
+    <circle cx="64" cy="108" r="3" fill="#1E5E4F"/>
+    <!-- Neck & Face -->
+    <rect x="57" y="88" width="14" height="13" rx="6" fill="#FFE6D8"/>
+    <path d="M35 58 C35 34 48 24 64 24 C80 24 93 34 93 58 C93 78 80 92 64 94 C48 92 35 78 35 58 Z" fill="#FFF0E6"/>
+    <!-- Soft blush -->
+    <ellipse cx="45" cy="73" rx="6.5" ry="3.2" fill="#F4A3B4" fill-opacity="0.45"/>
+    <ellipse cx="83" cy="73" rx="6.5" ry="3.2" fill="#F4A3B4" fill-opacity="0.45"/>
+    <!-- Expressive amethyst eyes -->
+    <g>
+      <ellipse cx="49" cy="64" rx="6.5" ry="7.5" fill="#FFFFFF"/>
+      <ellipse cx="49.5" cy="64.5" rx="5" ry="6.2" fill="url(#m-eye)"/>
+      <circle cx="49.5" cy="64" r="2.2" fill="#230E33"/>
+      <circle cx="47.2" cy="61.2" r="2" fill="#FFFFFF"/>
+      <circle cx="51.8" cy="67.5" r="1.1" fill="#FFFFFF"/>
+      <path d="M41.5 59.5 C45 55.5 53 55.5 56 59.5" stroke="#2D1238" stroke-width="2.4" stroke-linecap="round"/>
+
+      <ellipse cx="79" cy="64" rx="6.5" ry="7.5" fill="#FFFFFF"/>
+      <ellipse cx="78.5" cy="64.5" rx="5" ry="6.2" fill="url(#m-eye)"/>
+      <circle cx="78.5" cy="64" r="2.2" fill="#230E33"/>
+      <circle cx="76.2" cy="61.2" r="2" fill="#FFFFFF"/>
+      <circle cx="80.8" cy="67.5" r="1.1" fill="#FFFFFF"/>
+      <path d="M72 59.5 C75 55.5 83 55.5 86.5 59.5" stroke="#2D1238" stroke-width="2.4" stroke-linecap="round"/>
+    </g>
+    <!-- Confident ojou-sama smile -->
+    <path d="M59 79 Q64.5 83 70 78.5" stroke="#7A3E48" stroke-width="2" stroke-linecap="round" fill="none"/>
+    <!-- Hair crown + blunt bangs + side locks -->
+    <path d="M30 62 C28 32 42 15 64 15 C86 15 100 32 98 62 C95 48 89 39 84 36 L81 55 L75 41 L71 57 L64 42 L57 57 L53 41 L47 55 L44 36 C39 39 33 48 30 62 Z" fill="url(#m-hair)"/>
+    <!-- Side framing hair strands -->
+    <path d="M33 50 C29 70 33 94 42 108 C39 92 38 74 41 56 Z" fill="url(#m-hair)"/>
+    <path d="M95 50 C99 70 95 94 86 108 C89 92 90 74 87 56 Z" fill="url(#m-hair)"/>
+    <!-- Hair sheen highlight -->
+    <path d="M43 33 Q64 25 85 33" stroke="#E0A8F0" stroke-opacity="0.55" stroke-width="3" stroke-linecap="round" fill="none"/>
+    <!-- Delicate golden hairband accent -->
+    <path d="M42 26 Q64 17 86 26" stroke="#E8C77B" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+  </g>
+</svg>

@@ -1,0 +1,49 @@
+{
+  "name": "Modern / Contemporary",
+  "genre_match": ["modern", "contemporary", "slice_of_life", "romance_modern"],
+  "keywords": ["school", "office", "company", "boss", "CEO", "apartment", "phone", "car", "coffee", "college", "university", "classmate", "colleague", "internet", "social media", "dating"],
+  "render": {
+    "vi": {
+      "title_conventions": {
+        "description": "In modern/contemporary settings, use natural Vietnamese conventions. Prefer casual pronouns unless the context is formal workplace.",
+        "rules": [
+          "Mr. + Surname → Ông + Surname hoặc Anh + Name (depending on age/relationship)",
+          "Ms./Mrs. + Surname → Bà + Surname hoặc Chị + Name",
+          "Dr. + Name → Bác sĩ + Name",
+          "Professor + Name → Giáo sư + Name",
+          "CEO/Boss → Sếp / Giám đốc",
+          "Manager → Quản lý / Trưởng phòng",
+          "Colleague → Đồng nghiệp",
+          "Classmate → Bạn cùng lớp / Bạn học",
+          "Senior (workplace) → Anh/Chị + Name",
+          "Senior (school) → Tiền bối / Anh/Chị khóa trên"
+        ]
+      },
+      "pronoun_map": {
+        "formal_self": "tôi",
+        "informal_male_self": "anh",
+        "informal_female_self": "em / chị",
+        "to_peer": "bạn / cậu",
+        "romantic_male_to_female": "anh → em",
+        "romantic_female_to_male": "em → anh",
+        "to_subordinate": "cậu / em",
+        "to_superior": "em / tôi / anh+chị"
+      },
+      "common_terms": {
+        "office": "văn phòng",
+        "company": "công ty",
+        "meeting": "cuộc họp",
+        "school": "trường học",
+        "university": "đại học",
+        "apartment": "căn hộ / chung cư",
+        "subway": "tàu điện ngầm",
+        "restaurant": "nhà hàng",
+        "hospital": "bệnh viện",
+        "phone": "điện thoại",
+        "date": "hẹn hò",
+        "salary": "lương",
+        "contract": "hợp đồng"
+      }
+    }
+  }
+}

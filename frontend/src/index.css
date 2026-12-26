@@ -1,0 +1,143 @@
+@import "tailwindcss";
+
+@variant dark (&:where(.dark, .dark *));
+@import "@fontsource-variable/fraunces";
+@import "@fontsource-variable/plus-jakarta-sans";
+@import "@fontsource/newsreader/400.css";
+@import "@fontsource/newsreader/400-italic.css";
+@import "@fontsource/newsreader/500.css";
+
+/* ─── Warm Literary Theme (Option A) ───────────── */
+
+:root {
+  --color-paper: #FAF8F4;
+  --color-surface: #F3EFE8;
+  --color-surface-alt: #FFFFFF;
+  --color-ink: #211D1A;
+  --color-muted: #6B6359;
+  --color-line: #E5DED2;
+  --color-accent: #C2683D;
+  --color-accent-hover: #A85531;
+  --color-accent-text: #FFFFFF;
+
+  --font-display: "Fraunces Variable", "Fraunces", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans Variable", "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-serif: "Newsreader", Georgia, serif;
+}
+
+.dark {
+  --color-paper: #1A1714;
+  --color-surface: #231F1B;
+  --color-surface-alt: #2A2520;
+  --color-ink: #ECE5DA;
+  --color-muted: #9C9388;
+  --color-line: #332E28;
+  --color-accent: #C2683D;
+  --color-accent-hover: #D17A4E;
+  --color-accent-text: #FFFFFF;
+
+  --font-display: "Fraunces Variable", "Fraunces", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans Variable", "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-serif: "Newsreader", Georgia, serif;
+}
+
+/* ─── Tailwind v4 Theme Tokens ─────────────────── */
+
+@theme {
+  --color-paper: var(--color-paper);
+  --color-surface: var(--color-surface);
+  --color-surface-alt: var(--color-surface-alt);
+  --color-ink: var(--color-ink);
+  --color-muted: var(--color-muted);
+  --color-line: var(--color-line);
+  --color-accent: var(--color-accent);
+  --color-accent-hover: var(--color-accent-hover);
+  --color-accent-text: var(--color-accent-text);
+
+  --font-display: var(--font-display);
+  --font-sans: var(--font-sans);
+  --font-serif: var(--font-serif);
+}
+
+
+/* ─── Reader Themes ─────────────────────────────── */
+
+.reader-light {
+  --reader-bg: #FAF8F4;
+  --reader-text: #211D1A;
+  --reader-muted: #6B6359;
+  --reader-border: #E5DED2;
+}
+
+.reader-sepia {
+  --reader-bg: #F4ECD8;
+  --reader-text: #433422;
+  --reader-muted: #8B7355;
+  --reader-border: #D4C4A8;
+}
+
+.reader-dark {
+  --reader-bg: #1A1714;
+  --reader-text: #ECE5DA;
+  --reader-muted: #9C9388;
+  --reader-border: #332E28;
+}
+
+/* ─── Paper Texture (subtle grain) ──────────────── */
+
+.reader-light::before,
+.reader-sepia::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.03;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  z-index: 1;
+}
+
+/* ─── Custom Scrollbars & Polish ────────────────── */
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-line) transparent;
+}
+
+*::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+*::-webkit-scrollbar-thumb {
+  background-color: var(--color-line);
+  border-radius: 9999px;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background-color: var(--color-muted);
+}
+
+/* ─── Micro-animations ──────────────────────────── */
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.28s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.96); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.animate-scale-in {
+  animation: scaleIn 0.18s cubic-bezier(0.16, 1, 0.3, 1) both;
+}

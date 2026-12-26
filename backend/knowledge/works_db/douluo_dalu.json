@@ -1,0 +1,45 @@
+{
+  "id": "douluo_dalu",
+  "titles": ["斗罗大陆", "Douluo Dalu", "Soul Land", "Đấu La Đại Lục"],
+  "type": "novel|anime|donghua",
+  "genre": "xianxia",
+  "author": "Tang Jia San Shao",
+  "description": "Xianxia/cultivation fantasy about Tang San's journey in the Douluo Continent with martial spirits",
+  "origin": "curated",
+  "characters": [
+    {"source": "唐三", "role": "protagonist", "gender": "male", "description": "Reincarnated Tang Sect disciple, owns Blue Silver Grass and Clear Sky Hammer spirits", "render": {"vi": "Đường Tam", "en": "Tang San"}},
+    {"source": "小舞", "role": "love_interest", "gender": "female", "description": "100,000 year Soft-Bone Rabbit spirit beast", "render": {"vi": "Tiểu Vũ", "en": "Xiao Wu"}},
+    {"source": "戴沐白", "role": "companion", "gender": "male", "description": "White Tiger spirit, one of the Shrek Seven Devils", "render": {"vi": "Đái Mộc Bạch", "en": "Dai Mubai"}},
+    {"source": "宁荣荣", "role": "companion", "gender": "female", "description": "Nine-Color Glazed Tile Pagoda spirit", "render": {"vi": "Ninh Vinh Vinh", "en": "Ning Rongrong"}},
+    {"source": "奥斯卡", "role": "companion", "gender": "male", "description": "Sausage spirit, food-type spirit master", "render": {"vi": "Áo Tư Tạp", "en": "Oscar"}},
+    {"source": "马红俊", "role": "companion", "gender": "male", "description": "Evil Fire Phoenix spirit", "render": {"vi": "Mã Hồng Tuấn", "en": "Ma Hongjun"}},
+    {"source": "大师", "role": "teacher", "gender": "male", "description": "Tang San's teacher (Yu Xiaogang), Luo San Pao spirit", "render": {"vi": "Đại Sư", "en": "Grandmaster"}},
+    {"source": "比比东", "role": "antagonist", "gender": "female", "description": "Pope of the Spirit Hall", "render": {"vi": "Bỉ Bỉ Đông", "en": "Bibi Dong"}}
+  ],
+  "glossary": [
+    {"source": "武魂", "category": "term", "concept": "the innate spirit/soul a person awakens, central power system", "render": {"vi": "võ hồn", "en": "Martial Soul"}},
+    {"source": "魂环", "category": "term", "concept": "rings gained by absorbing spirit beasts, grant abilities", "render": {"vi": "hồn hoàn", "en": "Spirit Ring"}},
+    {"source": "魂师", "category": "term", "concept": "a cultivator who wields a martial soul", "render": {"vi": "hồn sư", "en": "Spirit Master"}},
+    {"source": "封号斗罗", "category": "title", "concept": "the highest titled rank of spirit master", "render": {"vi": "Phong Hào Đấu La", "en": "Title Douluo"}},
+    {"source": "魂兽", "category": "term", "concept": "spirit beasts that cultivate in the wild", "render": {"vi": "hồn thú", "en": "Spirit Beast"}},
+    {"source": "魂骨", "category": "term", "concept": "bones harvested from powerful spirit beasts", "render": {"vi": "hồn cốt", "en": "Spirit Bone"}},
+    {"source": "魂技", "category": "term", "concept": "abilities granted by spirit rings", "render": {"vi": "hồn kỹ", "en": "Spirit Skill"}},
+    {"source": "唐门", "category": "faction", "concept": "the Tang Sect, famed for hidden weapons", "render": {"vi": "Đường Môn", "en": "Tang Sect"}},
+    {"source": "史莱克学院", "category": "place", "concept": "the elite academy the protagonists attend", "render": {"vi": "Sử Lai Khắc Học Viện", "en": "Shrek Academy"}},
+    {"source": "武魂殿", "category": "faction", "concept": "the dominant religious/political power", "render": {"vi": "Võ Hồn Điện", "en": "Spirit Hall"}},
+    {"source": "大师", "category": "title", "concept": "teacher/grandmaster honorific; also Tang San's mentor's name", "render": {"vi": "đại sư / sư phụ", "en": "Grandmaster"}},
+    {"source": "魂王", "category": "title", "concept": "spirit master rank (rings 41-50)", "render": {"vi": "hồn vương", "en": "Spirit King"}},
+    {"source": "魂帝", "category": "title", "concept": "spirit master rank (rings 51-60)", "render": {"vi": "hồn đế", "en": "Spirit Emperor"}},
+    {"source": "魂圣", "category": "title", "concept": "spirit master rank (rings 61-70)", "render": {"vi": "hồn thánh", "en": "Spirit Sage"}},
+    {"source": "魂斗罗", "category": "title", "concept": "spirit master rank (rings 71-80)", "render": {"vi": "hồn đấu la", "en": "Spirit Douluo"}}
+  ],
+  "pronoun_rules": {
+    "vi": {
+      "唐三->teacher": "đệ tử/sư phụ",
+      "唐三->peers": "sư huynh/sư tỷ/sư đệ",
+      "superior->inferior": "ngươi/ta"
+    }
+  },
+  "title_conventions": "surname_title",
+  "notes": "Cultivation ranking: 魂士→魂师→魂尊→魂宗→魂王→魂帝→魂圣→魂斗罗→封号斗罗"
+}

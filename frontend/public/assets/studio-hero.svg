@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" fill="none" preserveAspectRatio="xMaxYMid slice">
+  <defs>
+    <radialGradient id="glow1" cx="78%" cy="45%" r="48%">
+      <stop offset="0%" stop-color="#C2683D" stop-opacity="0.22"/>
+      <stop offset="55%" stop-color="#D4956A" stop-opacity="0.09"/>
+      <stop offset="100%" stop-color="#FAF8F4" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="ribbon" x1="680" y1="40" x2="1160" y2="290" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#C2683D" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#8B6F47" stop-opacity="0.06"/>
+    </linearGradient>
+    <linearGradient id="bookPage" x1="820" y1="60" x2="1100" y2="260" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FAF8F4" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#E5DED2" stop-opacity="0.4"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="320" fill="url(#glow1)"/>
+  <!-- Flowing editorial ink curves -->
+  <path d="M540 280C660 220 740 80 910 110C1040 132 1090 45 1210 75" stroke="url(#ribbon)" stroke-width="48" stroke-linecap="round" fill="none"/>
+  <path d="M620 310C750 245 840 160 1010 175C1100 183 1150 130 1220 140" stroke="#C2683D" stroke-opacity="0.16" stroke-width="2" fill="none"/>
+  <path d="M650 320C790 255 880 185 1040 198C1120 205 1170 155 1230 162" stroke="#8B6F47" stroke-opacity="0.14" stroke-width="1.5" stroke-dasharray="4 6" fill="none"/>
+  <!-- Stylized open manuscript on right -->
+  <g transform="translate(835, 58) rotate(-6)">
+    <rect x="8" y="14" width="274" height="184" rx="14" fill="#211D1A" fill-opacity="0.06"/>
+    <path d="M12 24C12 15 19 8 28 8H134C144 8 152 16 152 26V184C152 175 145 168 136 168H28C19 168 12 161 12 152V24Z" fill="url(#bookPage)" stroke="#C2683D" stroke-opacity="0.25" stroke-width="1.5"/>
+    <path d="M292 24C292 15 285 8 276 8H170C160 8 152 16 152 26V184C152 175 159 168 168 168H276C285 168 292 161 292 152V24Z" fill="url(#bookPage)" stroke="#C2683D" stroke-opacity="0.2" stroke-width="1.5"/>
+    <!-- Decorative lines representing CJK/Latin prose -->
+    <g stroke="#6B6359" stroke-opacity="0.32" stroke-width="3" stroke-linecap="round">
+      <line x1="36" y1="42" x2="118" y2="42"/>
+      <line x1="36" y1="58" x2="126" y2="58"/>
+      <line x1="36" y1="74" x2="104" y2="74"/>
+      <line x1="36" y1="98" x2="122" y2="98"/>
+      <line x1="36" y1="114" x2="112" y2="114"/>
+      <line x1="36" y1="130" x2="96" y2="130"/>
+    </g>
+    <g stroke="#C2683D" stroke-opacity="0.42" stroke-width="3" stroke-linecap="round">
+      <line x1="178" y1="42" x2="262" y2="42"/>
+      <line x1="178" y1="58" x2="250" y2="58"/>
+      <line x1="178" y1="74" x2="266" y2="74"/>
+      <line x1="178" y1="98" x2="242" y2="98"/>
+      <line x1="178" y1="114" x2="260" y2="114"/>
+      <line x1="178" y1="130" x2="224" y2="130"/>
+    </g>
+    <!-- Terracotta bookmark ribbon -->
+    <path d="M148 168H156V214L152 206L148 214V168Z" fill="#C2683D" fill-opacity="0.85"/>
+  </g>
+  <!-- Floating minimal geometric sparkles -->
+  <circle cx="760" cy="82" r="4" fill="#C2683D" fill-opacity="0.35"/>
+  <circle cx="792" cy="236" r="3" fill="#8B6F47" fill-opacity="0.35"/>
+  <circle cx="1138" cy="248" r="5" fill="#C2683D" fill-opacity="0.28"/>
+</svg>

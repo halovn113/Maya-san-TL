@@ -1,0 +1,23 @@
+{
+  "code": "en",
+  "name": "English",
+  "native_name": "English",
+  "direction": "ltr",
+  "honorific_rule": "remove",
+  "name_rule": "given_first",
+  "register_notes": "English lacks honorifics but has strong register via vocabulary (Latinate vs Germanic). Map Latinate formality to Hán Việt; Germanic directness to native Vietnamese.",
+  "translation_strategy": "compensate_explicitness_with_imagery",
+  "typical_challenges": [
+    "Flat dialogue tags",
+    "Understated emotion",
+    "Concise description",
+    "Generic 'you'",
+    "Passive voice calques"
+  ],
+  "preferred_devices": [
+    "parallel_couplets",
+    "active_voice",
+    "sensorial_expansion",
+    "historical_present"
+  ]
+}
